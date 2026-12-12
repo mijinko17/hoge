@@ -10,11 +10,11 @@ tags:
 
 先日の ABC で念願の青コーダーになりました。
 
-![rating](/hoge/rating_graph.png)
+![rating](rating_graph.png)
 
-![performance](/hoge/performance_graph.png)
+![performance](performance_graph.png)
 
-![performance](/hoge/problems.png)
+![performance](problems.png)
 
 黄パフォで青に入れて気持ちよかったです。
 
