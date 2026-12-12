@@ -1,10 +1,11 @@
 # Requirement
 
-- hugo (extended, v0.92.2)
+- Hugo v0.172.2
+- Dart Sass（テーマ hermit-v2 の SCSS 変換に必要）
 
   https://gohugo.io/getting-started/installing/
 
-  devcontainer を使う場合はコンテナ内に入っています。
+  devcontainer を使う場合は、どちらもコンテナ内に入っています。
 
 # Building a Development Server
 

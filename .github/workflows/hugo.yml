@@ -24,15 +24,23 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # テーマ hermit (2019年) は新しい Hugo で動かない可能性があるため、devcontainer と同じ版に固定する
-      HUGO_VERSION: 0.92.2
+      # devcontainer (.devcontainer/Dockerfile) と同じ版に揃える
+      HUGO_VERSION: 0.172.2
+      DART_SASS_VERSION: 1.109.0
     steps:
-      - name: Install Hugo (extended)
+      - name: Install Hugo
         run: |
           wget -O "${{ runner.temp }}/hugo.deb" \
-            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_Linux-64bit.deb"
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
           sudo dpkg -i "${{ runner.temp }}/hugo.deb"
           hugo version
+
+      # テーマの SCSS 変換に必要
+      - name: Install Dart Sass
+        run: |
+          wget -qO- "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" \
+            | tar -xz -C "${{ runner.temp }}"
+          echo "${{ runner.temp }}/dart-sass" >> "$GITHUB_PATH"
 
       - name: Checkout
         uses: actions/checkout@v7

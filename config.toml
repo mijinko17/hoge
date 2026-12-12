@@ -1,69 +1,66 @@
 baseURL = "https://mijinko17.github.io/hoge/"
-languageCode = "jp"
+locale = "ja-JP"
 defaultContentLanguage = "ja"
 title = "biotope monologue"
-theme = "hermit"
+theme = "hermit-v2"
 # enableGitInfo = true
-pygmentsCodefences  = true
-pygmentsUseClasses  = true
-# hasCJKLanguage = true  # If Chinese/Japanese/Korean is your main content language, enable this to make wordCount works right.
+hasCJKLanguage = true
 rssLimit = 10  # Maximum number of items in the RSS feed.
 copyright = "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License." # This message is only used by the RSS template.
 enableEmoji = true  # Shorthand emojis in content files - https://gohugo.io/functions/emojify/
-# googleAnalytics = "UA-123-45"
-# disqusShortname = "yourdiscussshortname"
-
-[author]
-  name = "mijinko"
-
-[blackfriday]
-  hrefTargetBlank = true
-  noreferrerLinks = true
-  nofollowLinks = true
 
 [taxonomies]
   tag = "tags"
   # Categories are disabled by default.
 
-[params]
-  dateform        = "Jan 2, 2006"
-  dateformShort   = "Jan 2"
-  dateformNum     = "2006-01-02"
-  dateformNumTime = "2006-01-02 15:04 -0700"
+[markup]
+  [markup.highlight]
+    noClasses = false  # テーマの CSS でコードに色を付ける
+  [markup.goldmark.renderer]
+    unsafe = true
+  # 数式（$...$ / $$...$$ など）は Markdown として解釈せず、
+  # layouts/_markup/render-passthrough.html で MathJax 用に出力する
+  [markup.goldmark.extensions.passthrough]
+    enable = true
+    [markup.goldmark.extensions.passthrough.delimiters]
+      block = [['\[', '\]'], ['$$', '$$']]
+      inline = [['\(', '\)'], ['$', '$']]
 
-  # Metadata mostly used in document's head
+[params]
   # description = ""
   # images = [""]
   themeColor = "#494f5c"
+  accentColor = "#018472"
 
-  # homeSubtitle = "A minimal and fast theme for Hugo."
   footerCopyright = ' &#183; <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>'
-  # bgImg = ""  # Homepage background-image URL
 
   # Prefix of link to the git commit detail page. GitInfo must be enabled.
   # gitUrl = "https://github.com/username/repository/commit/"
 
-  # Toggling this option needs to rebuild SCSS, requires Hugo extended version
   justifyContent = false  # Set "text-align: justify" to `.content`.
+  code_copy_button = true
+  scrollToTop = true
+  shareSocial = false
+  global_mathjax = true  # 全記事で MathJax を読み込む
 
-  relatedPosts = false  # Add a related content section to all single posts page
+  [params.author]
+    name = "mijinko"
 
-  code_copy_button = true # Turn on/off the code-copy-button for code-fields
-  
-  # Add custom css
-  # customCSS = ["css/foo.css", "css/bar.css"]
+  [params.pages]
+    relatedPosts = false
 
-  # Social Icons
-  # Check https://github.com/Track3/hermit#social-icons for more info.
-  [[params.social]]
-    name = "twitter"
+  [params.dateform]
+    CopyrightDate = "2006"
+    LongDate = "Jan 2, 2006"
+    ShortDate = "Jan 2"
+    NumDateShort = "2006-01-02"
+    NumDateLong = "2006-01-02 15:04 -0700"
+
+  [[params.socialLinks]]
+    name = "x"
     url = "https://twitter.com/mijinko_cpp"
 
-  # [[params.social]]
-  #   name = "instagram"
-  #   url = "https://instagram.com/"
-
-  [[params.social]]
+  [[params.socialLinks]]
     name = "github"
     url = "https://github.com/mijinko17"
 
@@ -73,11 +70,3 @@ enableEmoji = true  # Shorthand emojis in content files - https://gohugo.io/func
     name = "Posts"
     url = "posts/"
     weight = 10
-
-  # [[menu.main]]
-  #   name = "About"
-  #   url = "about-hugo/"
-  #   weight = 20
-
-[markup.goldmark.renderer]
-  unsafe= true
