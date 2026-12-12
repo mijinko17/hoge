@@ -1,1 +1,6 @@
 .DS_Store
+
+# Hugo のビルド成果物・キャッシュ（GitHub Actions でビルドする）
+/public/
+/resources/_gen/
+.hugo_build.lock
