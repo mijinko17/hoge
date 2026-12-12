@@ -20,5 +20,5 @@
 
 # Deploy
 
-`master` に push すると、GitHub Actions（`.github/workflows/hugo.yml`）がサイトをビルドして GitHub Pages に公開します。
+`main` に push すると、GitHub Actions（`.github/workflows/hugo.yml`）がサイトをビルドして GitHub Pages に公開します。
 ビルド結果（`public/`）はコミットしません。
